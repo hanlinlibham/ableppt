@@ -1,0 +1,38 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+.env
+*.env
+
+# generated outputs
+output/
+
+# generated/local job specs, deck inputs, and data extracts
+*.json
+data/
+aim/
+reference/
+skill/
+goldens/
+
+# generated tushare DB (regenerable via scripts/build_tushare_sqlite.py)
+*.sqlite
+*.pptx
+*.pdf
+*.xlsx
+*.xlsm
+
+# local scratch / experiments (e.g. golden-theme deck trials)
+gold_deck/
+work_style_tech/
+.local/
+private/
+scratch/
