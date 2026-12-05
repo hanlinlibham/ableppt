@@ -34,14 +34,17 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         case_sensitive=False,
+        extra="ignore",
     )
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        # 确保目录存在
-        self.templates_dir.mkdir(parents=True, exist_ok=True)
-        self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.data_dir.mkdir(parents=True, exist_ok=True)
+        # 确保目录存在（只读安装环境下跳过）
+        for directory in (self.templates_dir, self.output_dir, self.data_dir):
+            try:
+                directory.mkdir(parents=True, exist_ok=True)
+            except OSError:
+                pass
 
 
 # 全局配置实例
