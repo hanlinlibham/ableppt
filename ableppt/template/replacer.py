@@ -36,7 +36,7 @@ class TemplateReplacer:
         """
         self.template_path = template_path
         self.prs = Presentation(str(template_path))
-        self.data_provider = data_provider or {}
+        self.data_provider = data_provider
         
         # 占位符模式
         self.text_pattern = re.compile(r'\{([^@}][^}]*)\}')  # {变量名}
@@ -196,12 +196,12 @@ class TemplateReplacer:
         
         关键：使用 copy_font 和 fonts_are_equal 来保留所有字体属性
         """
-        if not new_char_list:
-            return
-        
         # 清空所有 runs
         for run in paragraph.runs:
             run.text = ''
+
+        if not new_char_list:
+            return
         
         # 创建第一个 run
         current_run = paragraph.add_run()
@@ -339,20 +339,23 @@ class TemplateReplacer:
         
         优先级：
         1. data 字典
-        2. data_provider 函数
+        2. data_provider 函数或字典
         """
         # 从 data 字典获取
-        if key in data:
+        if key in data and data[key] is not None:
             return data[key]
         
         # 从 data_provider 获取
         if callable(self.data_provider):
             try:
-                return self.data_provider(key)
-            except:
+                value = self.data_provider(key)
+                if value is not None:
+                    return value
+            except Exception:
                 pass
         elif isinstance(self.data_provider, dict):
-            return self.data_provider.get(key)
+            if key in self.data_provider and self.data_provider[key] is not None:
+                return self.data_provider[key]
         
         # 未找到，返回原始占位符
         return f'{{{key}}}'
